@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TECHLINICS 適性審査</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+  <header class="brand">
+    <h1>TECHLINICS</h1>
+    <p class="subtitle">適性審査</p>
+  </header>
+
+  <main>
+    <section class="intro">
+      <p>全15問・A/B選択式</p>
+      <p>すべての設問にお答えください。回答は1度きりです。</p>
+      <p>結果は、ご回答から30分後に公式LINEへお送りします。</p>
+    </section>
+
+    <form id="test-form" method="post" action="{{ url_for('test_app.submit', session_token=session_token) }}">
+      {% for q in questions %}
+      <fieldset class="question">
+        <legend>
+          <span class="qnum">Q{{ loop.index }}.</span>
+          <span class="qbody">{{ q.body }}</span>
+        </legend>
+
+        <label class="option">
+          <input type="radio" name="{{ q.id }}" value="A" required>
+          <span class="option-label">A</span>
+          <span class="option-text">{{ q.option_a }}</span>
+        </label>
+
+        <label class="option">
+          <input type="radio" name="{{ q.id }}" value="B" required>
+          <span class="option-label">B</span>
+          <span class="option-text">{{ q.option_b }}</span>
+        </label>
+      </fieldset>
+      {% endfor %}
+
+      <div class="submit-area">
+        <button type="submit" id="submit-btn">回答を確定する</button>
+        <p class="warn">※ 回答は1度きりです。送信後の修正はできません。</p>
+      </div>
+    </form>
+  </main>
+
+  <script>
+    document.getElementById('test-form').addEventListener('submit', function(e) {
+      const total = {{ questions | length }};
+      let answered = 0;
+      for (let i = 1; i <= total; i++) {
+        if (document.querySelector('input[name="q' + i + '"]:checked')) answered++;
+      }
+      if (answered < total) {
+        e.preventDefault();
+        alert('すべての設問にご回答ください。(' + answered + '/' + total + ')');
+      } else {
+        document.getElementById('submit-btn').disabled = true;
+        document.getElementById('submit-btn').textContent = '送信中...';
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+/* TECHLINICS aptitude test — minimal brand-neutral styles.
+   Replace with client-provided brand assets when available. */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans",
+               "Yu Gothic", "Noto Sans JP", sans-serif;
+  background: #0d0d10;
+  color: #e8e8ea;
+  line-height: 1.7;
+}
+
+.brand {
+  text-align: center;
+  padding: 2rem 1rem 1.5rem;
+  border-bottom: 1px solid #2a2a31;
+}
+.brand h1 {
+  margin: 0;
+  font-size: 1.6rem;
+  letter-spacing: 0.2em;
+}
+.brand .subtitle {
+  margin: 0.4rem 0 0;
+  color: #9b9ba3;
+  font-size: 0.9rem;
+  letter-spacing: 0.1em;
+}
+
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 4rem;
+}
+main.centered { display: flex; align-items: center; min-height: 100vh; }
+
+.intro {
+  color: #b9b9c1;
+  margin-bottom: 2rem;
+  font-size: 0.95rem;
+}
+
+fieldset.question {
+  border: 1px solid #2a2a31;
+  border-radius: 10px;
+  background: #16161a;
+  padding: 1.2rem 1rem;
+  margin: 0 0 1.25rem;
+}
+fieldset.question legend {
+  padding: 0 0.5rem;
+  font-weight: 600;
+}
+.qnum { color: #d6b85a; margin-right: 0.5rem; }
+.qbody { display: inline; }
+
+.option {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  padding: 0.7rem 0.6rem;
+  margin: 0.4rem 0;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.option:hover { background: #1f1f24; }
+.option input { margin-top: 0.4rem; }
+.option-label {
+  font-weight: 700;
+  color: #d6b85a;
+  min-width: 1.2em;
+}
+.option-text { flex: 1; }
+
+.submit-area { text-align: center; margin-top: 2rem; }
+#submit-btn {
+  background: #d6b85a;
+  color: #0d0d10;
+  border: none;
+  padding: 0.9rem 2.5rem;
+  font-size: 1rem;
+  font-weight: 700;
+  border-radius: 6px;
+  cursor: pointer;
+  letter-spacing: 0.1em;
+}
+#submit-btn:disabled { background: #5a5141; cursor: not-allowed; }
+.warn { color: #9b9ba3; font-size: 0.85rem; margin-top: 1rem; }
+
+.status-box {
+  text-align: center;
+  width: 100%;
+  padding: 2rem 1rem;
+}
+.status-box h2 { font-size: 1.3rem; }
+.status-box .rule { color: #d6b85a; font-size: 0.85rem; }
+.status-box .mute { color: #9b9ba3; }
